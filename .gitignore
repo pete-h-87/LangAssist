@@ -1,0 +1,11 @@
+# Secrets
+.env*
+*.pem
+
+# Packaged extension
+*.zip
+*.crx
+
+# OS files
+.DS_Store
+Thumbs.db

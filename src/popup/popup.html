@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LangAssist</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>LangAssist</h1>
+    <form id="settings">
+      <label class="inline"><input type="checkbox" id="enabled" /> Translate on double-click</label>
+      <label>Translate into <input type="text" id="target-language" required /></label>
+      <label>Gemini API key <input type="password" id="api-key" autocomplete="off" required /></label>
+      <button>Save</button>
+      <p id="status" role="status"></p>
+    </form>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
