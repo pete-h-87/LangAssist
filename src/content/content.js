@@ -30,6 +30,35 @@ document.addEventListener("dblclick", async (event) => {
   }
 });
 
+document.addEventListener("mouseup", async (event) => {
+  if (modal?.contains(event.target)) return;
+
+  const selection = window.getSelection();
+  const phrase = selection.toString().trim();
+
+  // Only handle multi-word phrases here; single words are handled by dblclick.
+  if (!selection.rangeCount || !phrase.includes(" ") || !/\p{L}/u.test(phrase)) return;
+
+  const target = event.composedPath()[0];
+  if (!(target instanceof Element) || target.closest("input, textarea") || target.isContentEditable) return;
+
+  const range = selection.getRangeAt(0);
+  const rect = range.getBoundingClientRect();
+  const context = getSentence(range, phrase);
+
+  let show;
+  try {
+    const { enabled } = await chrome.storage.sync.get({ enabled: true });
+    if (!enabled) return;
+    show = openModal(phrase, rect);
+    const result = await chrome.runtime.sendMessage({ type: "TRANSLATE", word: phrase, ...context });
+    show(result.translation ?? result.error, Boolean(result.error));
+  } catch {
+    show ??= openModal(phrase, rect);
+    show("LangAssist was updated. Refresh this page and try again.", true);
+  }
+});
+
 document.addEventListener("mousedown", (event) => {
   if (modal && !modal.contains(event.target)) closeModal();
 }, true);
