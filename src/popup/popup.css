@@ -5,17 +5,65 @@ body {
   font: 14px/1.4 system-ui, sans-serif;
 }
 
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
 h1 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 18px;
 }
 
-label {
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.switch input {
+  appearance: none;
+  width: 36px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: #80868b;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.switch input::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 2px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.15s;
+}
+
+.switch input:checked {
+  background: #1a73e8;
+}
+
+.switch input:checked::before {
+  transform: translateX(16px);
+}
+
+.switch input:focus-visible {
+  outline: 2px solid #1a73e8;
+  outline-offset: 2px;
+}
+
+form label {
   display: block;
   margin-top: 12px;
 }
 
-label:not(.inline) input {
+form input {
   box-sizing: border-box;
   display: block;
   width: 100%;

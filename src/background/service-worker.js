@@ -4,6 +4,19 @@ const API_URL = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL
 // Keep the API key (in storage.local) out of reach of content scripts.
 chrome.storage.local.setAccessLevel({ accessLevel: "TRUSTED_CONTEXTS" });
 
+// The badge is cleared when the browser restarts or the extension reloads, so
+// these events wake the worker to restore it.
+chrome.runtime.onStartup.addListener(updateBadge);
+chrome.runtime.onInstalled.addListener(updateBadge);
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === "sync" && changes.enabled) updateBadge();
+});
+
+chrome.commands.onCommand.addListener(async (command) => {
+  if (command !== "toggle-enabled") return;
+  await chrome.storage.sync.set({ enabled: !(await isEnabled()) });
+});
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (message.type !== "TRANSLATE") return;
   translate(message).then(
@@ -12,6 +25,19 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   );
   return true; // Keeps the channel open for the async response.
 });
+
+async function isEnabled() {
+  const { enabled } = await chrome.storage.sync.get({ enabled: true });
+  return enabled;
+}
+
+async function updateBadge() {
+  const enabled = await isEnabled();
+  await chrome.action.setBadgeBackgroundColor({ color: "#5f6368" });
+  await chrome.action.setBadgeTextColor({ color: "#ffffff" });
+  await chrome.action.setBadgeText({ text: enabled ? "" : "OFF" });
+  await chrome.action.setTitle({ title: enabled ? "LangAssist" : "LangAssist (off)" });
+}
 
 async function translate({ word, sentence, index }) {
   const { apiKey } = await chrome.storage.local.get("apiKey");

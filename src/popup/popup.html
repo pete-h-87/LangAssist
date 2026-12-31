@@ -6,9 +6,14 @@
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <h1>LangAssist</h1>
+    <header>
+      <h1>LangAssist</h1>
+      <label class="switch">
+        <span id="enabled-label" aria-hidden="true"></span>
+        <input type="checkbox" role="switch" id="enabled" aria-label="Enable LangAssist" />
+      </label>
+    </header>
     <form id="settings">
-      <label class="inline"><input type="checkbox" id="enabled" /> Translate on double-click</label>
       <label>Translate into <input type="text" id="target-language" required /></label>
       <label>Gemini API key <input type="password" id="api-key" autocomplete="off" required /></label>
       <button>Save</button>
